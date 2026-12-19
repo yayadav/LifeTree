@@ -1,0 +1,471 @@
+[
+  {
+    "id": "t0",
+    "name": "Life",
+    "rank": "root",
+    "parent": null,
+    "description": "All known cellular life"
+  },
+  {
+    "id": "t1",
+    "name": "Bacteria",
+    "rank": "domain",
+    "parent": "Life",
+    "description": "Prokaryotic organisms"
+  },
+  {
+    "id": "t2",
+    "name": "Archaea",
+    "rank": "domain",
+    "parent": "Life",
+    "description": "Prokaryotes distinct from bacteria"
+  },
+  {
+    "id": "t3",
+    "name": "Eukaryota",
+    "rank": "domain",
+    "parent": "Life",
+    "description": "Organisms with cells containing nuclei"
+  },
+  {
+    "id": "t4",
+    "name": "Animals",
+    "rank": "kingdom",
+    "parent": "Eukaryota",
+    "description": "Multicellular animals"
+  },
+  {
+    "id": "t5",
+    "name": "Plants",
+    "rank": "kingdom",
+    "parent": "Eukaryota",
+    "description": "Photosynthetic land plants and relatives"
+  },
+  {
+    "id": "t6",
+    "name": "Fungi",
+    "rank": "kingdom",
+    "parent": "Eukaryota",
+    "description": "Fungi, including yeasts and mushrooms"
+  },
+  {
+    "id": "t7",
+    "name": "Protists",
+    "rank": "informal group",
+    "parent": "Eukaryota",
+    "description": "A diverse collection of eukaryotes"
+  },
+  {
+    "id": "t8",
+    "name": "Chordates",
+    "rank": "phylum",
+    "parent": "Animals",
+    "description": "Animals with a notochord at some life stage"
+  },
+  {
+    "id": "t9",
+    "name": "Arthropods",
+    "rank": "phylum",
+    "parent": "Animals",
+    "description": "Invertebrates with jointed appendages"
+  },
+  {
+    "id": "t10",
+    "name": "Molluscs",
+    "rank": "phylum",
+    "parent": "Animals",
+    "description": "Snails, clams, octopuses and relatives"
+  },
+  {
+    "id": "t11",
+    "name": "Cnidarians",
+    "rank": "phylum",
+    "parent": "Animals",
+    "description": "Jellyfish, corals and hydras"
+  },
+  {
+    "id": "t12",
+    "name": "Mammals",
+    "rank": "class",
+    "parent": "Chordates",
+    "description": "Warm-blooded vertebrates with hair and milk"
+  },
+  {
+    "id": "t13",
+    "name": "Birds",
+    "rank": "class",
+    "parent": "Chordates",
+    "description": "Feathered theropod dinosaurs"
+  },
+  {
+    "id": "t14",
+    "name": "Reptiles",
+    "rank": "class",
+    "parent": "Chordates",
+    "description": "Turtles, lizards, snakes, crocodilians and relatives"
+  },
+  {
+    "id": "t15",
+    "name": "Amphibians",
+    "rank": "class",
+    "parent": "Chordates",
+    "description": "Frogs, salamanders and caecilians"
+  },
+  {
+    "id": "t16",
+    "name": "Ray-finned fishes",
+    "rank": "class",
+    "parent": "Chordates",
+    "description": "Largest group of living fishes"
+  },
+  {
+    "id": "t17",
+    "name": "Insects",
+    "rank": "class",
+    "parent": "Arthropods",
+    "description": "Six-legged arthropods"
+  },
+  {
+    "id": "t18",
+    "name": "Arachnids",
+    "rank": "class",
+    "parent": "Arthropods",
+    "description": "Spiders, scorpions, mites and relatives"
+  },
+  {
+    "id": "t19",
+    "name": "Gastropods",
+    "rank": "class",
+    "parent": "Molluscs",
+    "description": "Snails and slugs"
+  },
+  {
+    "id": "t20",
+    "name": "Cephalopods",
+    "rank": "class",
+    "parent": "Molluscs",
+    "description": "Octopuses, squids and cuttlefish"
+  },
+  {
+    "id": "t21",
+    "name": "Primates",
+    "rank": "order",
+    "parent": "Mammals",
+    "description": "Lemurs, monkeys, apes and humans"
+  },
+  {
+    "id": "t22",
+    "name": "Carnivorans",
+    "rank": "order",
+    "parent": "Mammals",
+    "description": "Cats, dogs, bears, seals and relatives"
+  },
+  {
+    "id": "t23",
+    "name": "Rodents",
+    "rank": "order",
+    "parent": "Mammals",
+    "description": "Mice, squirrels, beavers and relatives"
+  },
+  {
+    "id": "t24",
+    "name": "Cetartiodactyls",
+    "rank": "order",
+    "parent": "Mammals",
+    "description": "Whales, dolphins, deer, cattle and relatives"
+  },
+  {
+    "id": "t25",
+    "name": "Canids",
+    "rank": "family",
+    "parent": "Carnivorans",
+    "description": "Dogs, wolves, foxes and relatives"
+  },
+  {
+    "id": "t26",
+    "name": "Felids",
+    "rank": "family",
+    "parent": "Carnivorans",
+    "description": "Cats and their wild relatives"
+  },
+  {
+    "id": "t27",
+    "name": "Hominids",
+    "rank": "family",
+    "parent": "Primates",
+    "description": "Great apes, including humans"
+  },
+  {
+    "id": "t28",
+    "name": "Homo",
+    "rank": "genus",
+    "parent": "Hominids",
+    "description": "Human genus"
+  },
+  {
+    "id": "t29",
+    "name": "Pan",
+    "rank": "genus",
+    "parent": "Hominids",
+    "description": "Chimpanzees and bonobos"
+  },
+  {
+    "id": "t30",
+    "name": "Canis",
+    "rank": "genus",
+    "parent": "Canids",
+    "description": "Wolves, dogs and close relatives"
+  },
+  {
+    "id": "t31",
+    "name": "Felis",
+    "rank": "genus",
+    "parent": "Felids",
+    "description": "Small cats"
+  },
+  {
+    "id": "t32",
+    "name": "Quercus",
+    "rank": "genus",
+    "parent": "Plants",
+    "description": "Oaks"
+  },
+  {
+    "id": "t33",
+    "name": "Acer",
+    "rank": "genus",
+    "parent": "Plants",
+    "description": "Maples"
+  },
+  {
+    "id": "t34",
+    "name": "Poecilia",
+    "rank": "genus",
+    "parent": "Ray-finned fishes",
+    "description": "Livebearing freshwater fishes"
+  },
+  {
+    "id": "t35",
+    "name": "Danio",
+    "rank": "genus",
+    "parent": "Ray-finned fishes",
+    "description": "Small cyprinid fishes"
+  },
+  {
+    "id": "t36",
+    "name": "Homo sapiens",
+    "rank": "species",
+    "parent": "Homo",
+    "description": "Human"
+  },
+  {
+    "id": "t37",
+    "name": "Pan troglodytes",
+    "rank": "species",
+    "parent": "Pan",
+    "description": "Common chimpanzee"
+  },
+  {
+    "id": "t38",
+    "name": "Canis lupus",
+    "rank": "species",
+    "parent": "Canis",
+    "description": "Gray wolf"
+  },
+  {
+    "id": "t39",
+    "name": "Canis familiaris",
+    "rank": "species",
+    "parent": "Canis",
+    "description": "Domestic dog; commonly treated as Canis lupus familiaris"
+  },
+  {
+    "id": "t40",
+    "name": "Felis catus",
+    "rank": "species",
+    "parent": "Felis",
+    "description": "Domestic cat"
+  },
+  {
+    "id": "t41",
+    "name": "Ursus americanus",
+    "rank": "species",
+    "parent": "Carnivorans",
+    "description": "American black bear"
+  },
+  {
+    "id": "t42",
+    "name": "Odocoileus virginianus",
+    "rank": "species",
+    "parent": "Cetartiodactyls",
+    "description": "White-tailed deer"
+  },
+  {
+    "id": "t43",
+    "name": "Balaenoptera musculus",
+    "rank": "species",
+    "parent": "Cetartiodactyls",
+    "description": "Blue whale"
+  },
+  {
+    "id": "t44",
+    "name": "Gallus gallus",
+    "rank": "species",
+    "parent": "Birds",
+    "description": "Red junglefowl; domestic chicken descends from this species"
+  },
+  {
+    "id": "t45",
+    "name": "Haliaeetus leucocephalus",
+    "rank": "species",
+    "parent": "Birds",
+    "description": "Bald eagle"
+  },
+  {
+    "id": "t46",
+    "name": "Alligator mississippiensis",
+    "rank": "species",
+    "parent": "Reptiles",
+    "description": "American alligator"
+  },
+  {
+    "id": "t47",
+    "name": "Lithobates catesbeianus",
+    "rank": "species",
+    "parent": "Amphibians",
+    "description": "American bullfrog"
+  },
+  {
+    "id": "t48",
+    "name": "Danio rerio",
+    "rank": "species",
+    "parent": "Danio",
+    "description": "Zebrafish"
+  },
+  {
+    "id": "t49",
+    "name": "Poecilia reticulata",
+    "rank": "species",
+    "parent": "Poecilia",
+    "description": "Guppy"
+  },
+  {
+    "id": "t50",
+    "name": "Carcharodon carcharias",
+    "rank": "species",
+    "parent": "Ray-finned fishes",
+    "description": "Great white shark"
+  },
+  {
+    "id": "t51",
+    "name": "Danaus plexippus",
+    "rank": "species",
+    "parent": "Insects",
+    "description": "Monarch butterfly"
+  },
+  {
+    "id": "t52",
+    "name": "Apis mellifera",
+    "rank": "species",
+    "parent": "Insects",
+    "description": "Western honey bee"
+  },
+  {
+    "id": "t53",
+    "name": "Latrodectus mactans",
+    "rank": "species",
+    "parent": "Arachnids",
+    "description": "Southern black widow"
+  },
+  {
+    "id": "t54",
+    "name": "Octopus vulgaris",
+    "rank": "species",
+    "parent": "Cephalopods",
+    "description": "Common octopus"
+  },
+  {
+    "id": "t55",
+    "name": "Cornu aspersum",
+    "rank": "species",
+    "parent": "Gastropods",
+    "description": "Garden snail"
+  },
+  {
+    "id": "t56",
+    "name": "Agaricus bisporus",
+    "rank": "species",
+    "parent": "Fungi",
+    "description": "Button mushroom"
+  },
+  {
+    "id": "t57",
+    "name": "Saccharomyces cerevisiae",
+    "rank": "species",
+    "parent": "Fungi",
+    "description": "Baker's yeast"
+  },
+  {
+    "id": "t58",
+    "name": "Arabidopsis thaliana",
+    "rank": "species",
+    "parent": "Plants",
+    "description": "Thale cress"
+  },
+  {
+    "id": "t59",
+    "name": "Quercus alba",
+    "rank": "species",
+    "parent": "Quercus",
+    "description": "White oak"
+  },
+  {
+    "id": "t60",
+    "name": "Quercus rubra",
+    "rank": "species",
+    "parent": "Quercus",
+    "description": "Northern red oak"
+  },
+  {
+    "id": "t61",
+    "name": "Acer saccharum",
+    "rank": "species",
+    "parent": "Acer",
+    "description": "Sugar maple"
+  },
+  {
+    "id": "t62",
+    "name": "Zea mays",
+    "rank": "species",
+    "parent": "Plants",
+    "description": "Maize"
+  },
+  {
+    "id": "t63",
+    "name": "Oryza sativa",
+    "rank": "species",
+    "parent": "Plants",
+    "description": "Asian rice"
+  },
+  {
+    "id": "t64",
+    "name": "Escherichia coli",
+    "rank": "species",
+    "parent": "Bacteria",
+    "description": "Common intestinal bacterium"
+  },
+  {
+    "id": "t65",
+    "name": "Bacillus subtilis",
+    "rank": "species",
+    "parent": "Bacteria",
+    "description": "Soil bacterium"
+  },
+  {
+    "id": "t66",
+    "name": "Halobacterium salinarum",
+    "rank": "species",
+    "parent": "Archaea",
+    "description": "Salt-loving archaeon"
+  }
+]

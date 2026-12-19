@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101a17"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Life Tree</title>
+<style>
+:root{color-scheme:dark;--bg:#101a17;--panel:#192722;--line:#385349;--muted:#a9bdb3;--text:#f2f7f3;--green:#a9d7b6;--gold:#e4c77c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#20372d,var(--bg) 55%);color:var(--text);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+header{padding:22px 18px 12px;position:sticky;top:0;background:#101a17ed;backdrop-filter:blur(16px);z-index:4;border-bottom:1px solid #2b4038}
+.brand{display:flex;align-items:center;gap:10px}.logo{font-size:27px}.brand h1{font-size:22px;margin:0;letter-spacing:.3px}.sub{color:var(--muted);font-size:12px;margin:3px 0 0 38px}
+main{padding:14px 14px 42px;max-width:850px;margin:auto}.searchrow{display:flex;gap:8px;margin:8px 0 12px}
+input,button,select{font:inherit;border-radius:13px;border:1px solid var(--line);background:#17251f;color:var(--text);padding:12px}
+input{min-width:0;flex:1}button{cursor:pointer}button.primary{background:#315b45;border-color:#5d9270;font-weight:650}button:active{transform:scale(.98)}
+.panel{background:linear-gradient(145deg,#1a2b24,#15221d);border:1px solid #31483e;border-radius:18px;padding:14px;margin:12px 0;box-shadow:0 12px 30px #0002}
+.kicker{color:var(--green);font-size:11px;text-transform:uppercase;letter-spacing:1.5px;font-weight:700}
+h2{font-size:20px;margin:5px 0 8px}.muted{color:var(--muted)}.small{font-size:12px;line-height:1.45}
+#selectedDesc{line-height:1.45;margin:8px 0 12px}
+.pills{display:flex;gap:7px;flex-wrap:wrap}.pill{font-size:11px;color:#d7e8dd;border:1px solid #476455;border-radius:30px;padding:5px 9px}
+#tree{overflow:auto;max-height:54vh;min-height:220px;padding:4px 0;overscroll-behavior:contain}
+.branch{margin-left:12px;border-left:1px solid #496657;padding-left:13px}
+.node{display:flex;align-items:center;gap:7px;padding:7px 3px;min-height:38px}
+.node button{padding:6px 9px;border-radius:9px;font-size:13px;text-align:left;background:#20352b;border-color:#3d5b4b;max-width:100%}
+.node button.selected{background:#3b684e;border-color:#a3d6b2}
+.twisty{width:25px;min-width:25px;padding:2px!important;text-align:center!important;background:transparent!important;border:0!important;color:var(--green)}
+.rank{font-size:10px;color:#a9c4b5;text-transform:uppercase;letter-spacing:.6px;min-width:65px}
+#results{display:none;max-height:250px;overflow:auto}.result{display:block;width:100%;text-align:left;margin:5px 0;background:#20352b}
+.toolbar{display:flex;gap:7px;flex-wrap:wrap}.toolbar button{font-size:12px;padding:9px 11px}
+footer{color:#91a99c;text-align:center;font-size:11px;padding:12px 18px}
+#notice{padding:10px;border-radius:12px;background:#3a3020;color:#f0dba7;font-size:12px;line-height:1.45}
+.filelabel{display:inline-block;border:1px solid var(--line);padding:10px 12px;border-radius:12px;font-size:12px;cursor:pointer}
+@media(min-width:700px){main{padding-top:22px}.layout{display:grid;grid-template-columns:1fr 1.25fr;gap:14px}#tree{max-height:70vh}}
+</style></head>
+<body>
+<header><div class="brand"><span class="logo">🌳</span><h1>Life Tree</h1></div><div class="sub">Explore the diversity of life</div></header>
+<main>
+<div class="searchrow"><input id="search" placeholder="Search a species, genus, or group…" autocomplete="off"><button class="primary" id="go">Search</button></div>
+<div class="panel" id="results"></div>
+<div class="layout">
+<section>
+<div class="panel">
+<div class="kicker">Selected organism</div><h2 id="selectedName">Life</h2><div class="pills"><span class="pill" id="selectedRank">root</span><span class="pill" id="childCount">0 descendants shown</span></div>
+<p id="selectedDesc" class="muted">Explore the major branches of life. Select any group to expand it.</p>
+<div class="toolbar"><button id="focus">Show in tree</button><button id="expandAll">Expand one level</button><button id="collapse">Collapse branches</button></div>
+</div>
+<div class="panel"><div class="kicker">Data library</div><h2>Taxonomy storage</h2><p class="small muted">This starter build includes a small sample taxonomy so the tree works immediately. Import a Catalogue of Life CSV/TSV export to add a much larger taxonomy.</p>
+<label class="filelabel">Import taxonomy file<input id="importFile" type="file" accept=".csv,.tsv,.txt" hidden></label>
+<p id="importStatus" class="small muted">Expected columns: scientificName, taxonRank, parentName. Parent names must match scientificName or name.</p>
+</div>
+</section>
+<section class="panel"><div class="kicker">Interactive tree</div><h2>Branch explorer</h2><div id="tree"></div><p class="small muted">Tap a name to select it. Tap the arrow to expand or collapse its descendants.</p></section>
+</div>
+<div id="notice" style="margin-top:12px">Prototype data only — this is not yet the complete 2.5-million-species Catalogue of Life. Full offline coverage requires importing the full dataset, which is too large to embed in this starter file.</div>
+</main><footer>Life Tree · personal taxonomy explorer · data stored in this browser when supported</footer>
+<script>
+let taxa=[], byId=new Map(), children=new Map(), selected="t0", expanded=new Set(["t0","t4","t5","t6","t1","t2","t3"]);
+const $=id=>document.getElementById(id);
+function build(rows){taxa=rows;byId=new Map(taxa.map(x=>[x.id,x]));children=new Map();taxa.forEach(x=>{if(!children.has(x.parent))children.set(x.parent,[]);if(x.parent!==null)children.get(x.parent).push(x.id)});render();select(selected in Object.fromEntries(taxa.map(x=>[x.id,1]))?selected:(taxa[0]?.id));}
+function descendants(id){let n=0;for(const c of children.get(id)||[])n+=1+descendants(c);return n}
+function renderNode(id){const t=byId.get(id);if(!t)return "";const kids=children.get(id)||[];let s=`<div class="node"><button class="twisty" data-toggle="${id}">${kids.length?(expanded.has(id)?"▾":"▸"):"·"}</button><span class="rank">${esc(t.rank)}</span><button class="name ${selected===id?"selected":""}" data-select="${id}">${esc(t.name)}</button></div>`;if(kids.length&&expanded.has(id))s+=`<div class="branch">${kids.map(renderNode).join("")}</div>`;return s}
+function render(){$("tree").innerHTML=renderNode(taxa.find(x=>x.parent===null)?.id||taxa[0]?.id);$("childCount").textContent=descendants(selected)+" descendants";}
+function select(id){const t=byId.get(id);if(!t)return;selected=id;$("selectedName").textContent=t.name;$("selectedRank").textContent=t.rank;$("selectedDesc").textContent=t.description||"No description supplied.";render();}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+$("tree").addEventListener("click",e=>{let b=e.target.closest("button");if(!b)return;if(b.dataset.toggle){let id=b.dataset.toggle;expanded.has(id)?expanded.delete(id):expanded.add(id);render()}if(b.dataset.select){select(b.dataset.select)}});
+function search(){let q=$("search").value.trim().toLowerCase(), box=$("results");if(!q){box.style.display="none";return}let found=taxa.filter(t=>t.name.toLowerCase().includes(q)).slice(0,60);box.style.display="block";box.innerHTML=`<div class="kicker">${found.length} matching entries</div>`+(found.length?found.map(t=>`<button class="result" data-hit="${t.id}"><b>${esc(t.name)}</b> <span class="muted small">· ${esc(t.rank)}</span></button>`).join(""):"<p class='muted small'>No matches in the installed dataset.</p>")}
+$("go").onclick=search;$("search").addEventListener("keydown",e=>{if(e.key==="Enter")search()});$("results").addEventListener("click",e=>{let b=e.target.closest("[data-hit]");if(!b)return;let id=b.dataset.hit;let cur=byId.get(id);while(cur&&cur.parent){expanded.add(cur.parent);cur=byId.get(cur.parent)}select(id);$("results").style.display="none";$("tree").scrollIntoView({behavior:"smooth",block:"center"})});
+$("focus").onclick=()=>{let cur=byId.get(selected);while(cur&&cur.parent){expanded.add(cur.parent);cur=byId.get(cur.parent)}render();document.querySelector(`[data-select="${selected}"]`)?.scrollIntoView({block:"center",behavior:"smooth"})};
+$("expandAll").onclick=()=>{(children.get(selected)||[]).forEach(id=>expanded.add(id));expanded.add(selected);render()};
+$("collapse").onclick=()=>{expanded=new Set([taxa.find(x=>x.parent===null)?.id||taxa[0]?.id]);render()};
+$("importFile").onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let txt=await f.text(), delim=f.name.toLowerCase().endsWith(".tsv")?"\\t":",";let lines=txt.split(/\\r?\\n/).filter(Boolean), head=lines.shift().split(delim).map(x=>x.trim().replace(/^"|"$/g,""));let col=(...names)=>head.findIndex(h=>names.includes(h.toLowerCase()));let ni=col("scientificname","name","scientific name"),ri=col("taxonrank","rank","taxon rank"),pi=col("parentname","parent","parent name");if(ni<0||ri<0)throw Error("Could not find scientificName and taxonRank columns.");let parsed=lines.map((line,i)=>{let a=line.split(delim).map(x=>x.trim().replace(/^"|"$/g,""));return {name:a[ni],rank:a[ri]||"taxon",parentName:pi>=0?a[pi]:""}}).filter(x=>x.name);let nameMap=new Map(parsed.map((x,i)=>[x.name,i]));let rows=parsed.map((x,i)=>({id:"imp"+i,name:x.name,rank:x.rank,parent:null,description:"Imported taxonomy record"}));let root={id:"importroot",name:"Imported taxonomy",rank:"dataset root",parent:null,description:"Imported from "+f.name};rows.forEach((x,i)=>{let p=parsed[i].parentName;x.parent=p&&nameMap.has(p)?"imp"+nameMap.get(p):"importroot"});build([root,...rows]);selected="importroot";select(selected);$("importStatus").textContent=`Imported ${rows.length.toLocaleString()} records from ${f.name}.`; $("notice").textContent="Imported dataset loaded in this session. Very large imports may exceed browser memory; this starter importer expects a simple CSV/TSV with parent names."; }catch(err){$("importStatus").textContent="Import error: "+err.message} };
+fetch("taxonomy-sample.json").then(r=>r.json()).then(build).catch(()=>{build([{id:"root",name:"Life",rank:"root",parent:null,description:"Sample data file could not load. Keep index.html and taxonomy-sample.json together."}])});
+</script></body></html>
